@@ -12,7 +12,7 @@ export function Overview({ projects }: { projects: Project[] }) {
   const jumpTo = (slug: string) => document.getElementById(slug)?.scrollIntoView({ behavior: "smooth" });
 
   return (
-    <main className="relative flex flex-col [--stack-top:3rem] lg:[--stack-top:1rem]">
+    <main className="relative flex flex-col [--stack-top:1rem]">
       <h1 className="sr-only">Edoardo Pallaoro, fashion and portrait photographer</h1>
       {projects.map((project, index) => {
         const cover = project.cover;
@@ -35,7 +35,7 @@ export function Overview({ projects }: { projects: Project[] }) {
 
             <h2
               style={{ top: `calc(var(--stack-top) + ${index * stackStep}px)` }}
-              className="pointer-events-none sticky z-30 mt-12 flex h-0 items-start justify-center px-4 text-white mix-blend-difference"
+              className="pointer-events-none sticky z-30 hidden h-0 items-start justify-center px-4 text-white mix-blend-difference lg:mt-12 lg:flex"
             >
               <button
                 type="button"
@@ -46,7 +46,7 @@ export function Overview({ projects }: { projects: Project[] }) {
               </button>
             </h2>
 
-            <div className="-mt-12">
+            <div className="lg:-mt-12">
               <ProjectBlock project={project} />
             </div>
           </Fragment>

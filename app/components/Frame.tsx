@@ -2,12 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useRef } from "react";
 import { site } from "../lib/content";
+import { InfoDialog } from "./InfoDialog";
 
 const corner = "fixed z-40 text-white mix-blend-difference";
 
 export function Frame() {
   const pathname = usePathname();
+  const info = useRef<HTMLDialogElement>(null);
 
   return (
     <>
@@ -15,7 +18,17 @@ export function Frame() {
         <Link href="/" className="label">
           {site.name}
         </Link>
-        <p className="hidden text-[13px] leading-none lg:block">{site.discipline}</p>
+        <p className="flex items-baseline gap-2 text-[13px] leading-none">
+          <span className="hidden lg:inline">{site.discipline}</span>
+          <button
+            type="button"
+            onClick={() => info.current?.showModal()}
+            aria-haspopup="dialog"
+            className="underline-offset-2 hover:underline"
+          >
+            ( Info )
+          </button>
+        </p>
       </div>
 
       <nav
@@ -26,8 +39,8 @@ export function Frame() {
           Overview
         </NavLink>
         <span aria-hidden="true">/</span>
-        <NavLink href="/stories" active={pathname.startsWith("/stories")}>
-          Stories
+        <NavLink href="/work" active={pathname.startsWith("/work")}>
+          Work
         </NavLink>
       </nav>
 
@@ -49,6 +62,8 @@ export function Frame() {
           {site.email}
         </a>
       </div>
+
+      <InfoDialog ref={info} onClose={() => info.current?.close()} />
     </>
   );
 }

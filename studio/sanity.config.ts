@@ -18,7 +18,7 @@ export default defineConfig({
           .items([
             orderableDocumentListDeskItem({
               type: "project",
-              title: "Stories",
+              title: "Work",
               S,
               context,
             }),

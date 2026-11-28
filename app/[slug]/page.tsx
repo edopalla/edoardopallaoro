@@ -76,7 +76,7 @@ export default async function ProjectPage(props: PageProps<"/[slug]">) {
 
       <nav aria-label="Next project" className="flex flex-col items-center gap-5 px-4 pt-[18svh] pb-16 text-center lg:pb-24">
         <Link href={`/${next.slug}`} className="group flex flex-col items-center gap-4">
-          <span className="label">Next story</span>
+          <span className="label">Next project</span>
           <Image
             src={nextCover.src}
             width={nextCover.width}
@@ -87,8 +87,8 @@ export default async function ProjectPage(props: PageProps<"/[slug]">) {
           />
           <span className="text-[clamp(1.5rem,3vw,2.25rem)] leading-tight">{next.title}</span>
         </Link>
-        <Link href="/stories" className="text-[13px] underline-offset-2 hover:underline">
-          All stories
+        <Link href="/work" className="text-[13px] underline-offset-2 hover:underline">
+          All work
         </Link>
       </nav>
     </main>

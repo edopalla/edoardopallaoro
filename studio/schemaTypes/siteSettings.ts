@@ -21,6 +21,21 @@ export const siteSettings = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: "location",
+      title: "Based in",
+      type: "string",
+      description: "For example Copenhagen, Denmark.",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "bio",
+      title: "Bio",
+      type: "text",
+      rows: 4,
+      description: "A few sentences shown in the Info card.",
+      validation: (rule) => rule.required().max(600),
+    }),
+    defineField({
       name: "email",
       title: "Email",
       type: "email",

@@ -106,7 +106,7 @@ export function ProjectBlock({ project }: { project: Project }) {
           <span className="label">Images</span>({padCount(current + 1)}/{padCount(total)})
         </p>
         <Link href={`/${project.slug}`} className="flex items-baseline gap-1.5 underline-offset-2 hover:underline">
-          <span className="label">View story</span>(+)
+          <span className="label">View project</span>(+)
         </Link>
       </div>
     </section>

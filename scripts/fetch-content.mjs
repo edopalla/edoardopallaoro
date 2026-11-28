@@ -18,11 +18,12 @@ const imageFields = `{
 }`;
 
 const query = `{
-  "settings": *[_id == "siteSettings"][0]{ name, discipline, email, instagram, description },
+  "settings": *[_id == "siteSettings"][0]{ name, discipline, location, bio, email, instagram, description },
   "projects": *[_type == "project" && defined(slug.current) && count(photos) > 0] | order(orderRank) {
     title,
     "slug": slug.current,
     story,
+    year,
     category,
     "photos": photos[defined(asset)]${imageFields},
     "cover": select(defined(cover.asset) => cover${imageFields})
@@ -101,6 +102,7 @@ const projects = content.projects.map((project) => {
     slug: project.slug,
     title: project.title,
     ...(project.story ? { story: project.story } : {}),
+    ...(project.year ? { year: project.year } : {}),
     category: project.category,
     cover: coverPlan ? coverPlan.photo : photos[0],
     photos,
@@ -109,6 +111,7 @@ const projects = content.projects.map((project) => {
 
 await mkdir(mediaFolder, { recursive: true });
 await runInParallel([...downloads].map(([target, source]) => () => download(source, target)));
-await writeFile(contentFile, `${JSON.stringify({ settings: content.settings, projects }, null, 2)}\n`);
+const settings = Object.fromEntries(Object.entries(content.settings).filter(([, value]) => value !== null));
+await writeFile(contentFile, `${JSON.stringify({ settings, projects }, null, 2)}\n`);
 
-console.log(`Fetched ${projects.length} stories and ${downloads.size} image files from Sanity.`);
+console.log(`Fetched ${projects.length} projects and ${downloads.size} image files from Sanity.`);

@@ -79,6 +79,14 @@ body {
   }
 }
 
+.info-dialog[open] {
+  animation: reveal 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.info-dialog[open]::backdrop {
+  animation: reveal 400ms ease-out both;
+}
+
 @keyframes progress {
   from {
     transform: scaleY(0);

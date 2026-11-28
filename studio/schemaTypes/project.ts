@@ -5,7 +5,7 @@ import { BatchImageInput } from "../components/BatchImageInput";
 
 export const project = defineType({
   name: "project",
-  title: "Story",
+  title: "Project",
   type: "document",
   icon: ImagesIcon,
   orderings: [orderRankOrdering],
@@ -30,6 +30,13 @@ export const project = defineType({
       title: "Story title",
       type: "string",
       description: "Optional. The name of the editorial, for example So F*cking Bored.",
+    }),
+    defineField({
+      name: "year",
+      title: "Year",
+      type: "number",
+      description: "The year it was shot or published. The Work page groups projects by year.",
+      validation: (rule) => rule.integer().min(1990).max(2100),
     }),
     defineField({
       name: "category",
@@ -58,6 +65,11 @@ export const project = defineType({
     orderRankField({ type: "project" }),
   ],
   preview: {
-    select: { title: "title", subtitle: "category", media: "photos.0" },
+    select: { title: "title", category: "category", year: "year", media: "photos.0" },
+    prepare: ({ title, category, year, media }) => ({
+      title,
+      subtitle: [year, category].filter(Boolean).join(", "),
+      media,
+    }),
   },
 });

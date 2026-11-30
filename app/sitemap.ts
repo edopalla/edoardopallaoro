@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { projects } from "./lib/content";
+import { overviewProjects, projects } from "./lib/content";
 import { absoluteUrl } from "./lib/seo";
 
 export const dynamic = "force-static";
@@ -13,10 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: latestUpdate,
       changeFrequency: "monthly",
       priority: 1,
-      images: projects.map((project) => absoluteUrl(project.cover.src)),
+      images: overviewProjects.map((project) => absoluteUrl(project.cover.src)),
     },
     {
-      url: absoluteUrl("/work"),
+      url: absoluteUrl("/archive"),
       lastModified: latestUpdate,
       changeFrequency: "monthly",
       priority: 0.8,

@@ -11,6 +11,7 @@ export type Project = {
   slug: string;
   title: string;
   updatedAt: string;
+  onOverview: boolean;
   story?: string;
   year?: number;
   category: string;
@@ -31,6 +32,8 @@ export type Settings = {
 export const site: Settings = content.settings;
 
 export const projects: Project[] = content.projects;
+
+export const overviewProjects = projects.filter((project) => project.onOverview);
 
 export function findProject(slug: string) {
   return projects.find((project) => project.slug === slug);

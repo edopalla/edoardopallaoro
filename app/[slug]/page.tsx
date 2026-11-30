@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "../components/JsonLd";
 import { findProject, padCount, projects, site } from "../lib/content";
+import { scatter } from "../lib/scatter";
 import { pageMetadata, projectDescription, projectSchema } from "../lib/seo";
 
 export const dynamicParams = false;
@@ -56,24 +57,36 @@ export default async function ProjectPage(props: PageProps<"/[slug]">) {
         </dl>
       </header>
 
-      <ol className="flex flex-col items-center gap-[14svh] px-4">
-        {project.photos.map((photo, index) => (
-          <li key={photo.src} className="flex w-full flex-col items-center gap-3">
-            <Image
-              src={photo.src}
-              width={photo.width}
-              height={photo.height}
-              alt={`${project.title}, photograph ${index + 1} of ${total} by ${site.name}`}
-              sizes="(max-width: 768px) 100vw, 75vw"
-              loading={index === 0 ? "eager" : "lazy"}
-              fetchPriority={index === 0 ? "high" : "auto"}
-              className="h-auto max-h-[88svh] w-auto max-w-full"
-            />
-            <p className="label tabular-nums">
-              {padCount(index + 1)}/{padCount(total)}
-            </p>
-          </li>
-        ))}
+      <ol className="mx-auto flex max-w-[110rem] flex-col px-4 lg:px-[5vw]">
+        {scatter(project.photos, project.slug).map((placement, index) => {
+          const photo = project.photos[index];
+          return (
+            <li
+              key={photo.src}
+              style={
+                {
+                  "--width": `${placement.width}%`,
+                  "--left": `${placement.left}%`,
+                  "--top": `${placement.top}%`,
+                  "--mobile-width": `${placement.mobileWidth}%`,
+                  "--mobile-left": `${placement.mobileLeft}%`,
+                } as React.CSSProperties
+              }
+              className="mt-[14%] ml-(--mobile-left) w-(--mobile-width) first:mt-0 lg:mt-(--top) lg:ml-(--left) lg:w-(--width)"
+            >
+              <Image
+                src={photo.src}
+                width={photo.width}
+                height={photo.height}
+                alt={`${project.title}, photograph ${index + 1} of ${total} by ${site.name}`}
+                sizes="(max-width: 1024px) 92vw, 45vw"
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : "auto"}
+                className="h-auto w-full"
+              />
+            </li>
+          );
+        })}
       </ol>
 
       <nav aria-label="Next project" className="flex flex-col items-center gap-5 px-4 pt-[18svh] pb-16 text-center lg:pb-24">
@@ -89,8 +102,8 @@ export default async function ProjectPage(props: PageProps<"/[slug]">) {
           />
           <span className="text-[clamp(1.5rem,3vw,2.25rem)] leading-tight">{next.title}</span>
         </Link>
-        <Link href="/work" className="text-[13px] underline-offset-2 hover:underline">
-          All work
+        <Link href="/archive" className="text-[13px] underline-offset-2 hover:underline">
+          Full archive
         </Link>
       </nav>
     </main>

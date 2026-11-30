@@ -35,8 +35,15 @@ export const project = defineType({
       name: "year",
       title: "Year",
       type: "number",
-      description: "The year it was shot or published. The Work page groups projects by year.",
+      description: "The year it was shot or published. The Archive page groups projects by year.",
       validation: (rule) => rule.integer().min(1990).max(2100),
+    }),
+    defineField({
+      name: "showOnOverview",
+      title: "Show on Overview",
+      type: "boolean",
+      description: "Turn off to hide this project from the homepage. It always stays on the Archive page.",
+      initialValue: true,
     }),
     defineField({
       name: "category",
@@ -65,10 +72,10 @@ export const project = defineType({
     orderRankField({ type: "project" }),
   ],
   preview: {
-    select: { title: "title", category: "category", year: "year", media: "photos.0" },
-    prepare: ({ title, category, year, media }) => ({
+    select: { title: "title", category: "category", year: "year", shown: "showOnOverview", media: "photos.0" },
+    prepare: ({ title, category, year, shown, media }) => ({
       title,
-      subtitle: [year, category].filter(Boolean).join(", "),
+      subtitle: [year, category, shown === false ? "Archive only" : null].filter(Boolean).join(", "),
       media,
     }),
   },

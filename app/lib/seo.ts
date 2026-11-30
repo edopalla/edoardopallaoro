@@ -79,7 +79,7 @@ export function projectSchema(project: Project) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: site.name, item: siteUrl },
-          { "@type": "ListItem", position: 2, name: "Work", item: absoluteUrl("/work") },
+          { "@type": "ListItem", position: 2, name: "Archive", item: absoluteUrl("/archive") },
           { "@type": "ListItem", position: 3, name: project.title, item: url },
         ],
       },

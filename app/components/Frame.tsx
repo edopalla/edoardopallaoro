@@ -39,8 +39,8 @@ export function Frame() {
           Overview
         </NavLink>
         <span aria-hidden="true">/</span>
-        <NavLink href="/work" active={pathname.startsWith("/work")}>
-          Work
+        <NavLink href="/archive" active={pathname.startsWith("/archive")}>
+          Archive
         </NavLink>
       </nav>
 

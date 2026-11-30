@@ -5,14 +5,14 @@ import Link from "next/link";
 import { useState } from "react";
 import { type Project, groupByYear, padCount } from "../lib/content";
 
-export function WorkList({ projects }: { projects: Project[] }) {
+export function ArchiveList({ projects }: { projects: Project[] }) {
   const firstSlug = projects[0]?.slug ?? null;
   const [activeSlug, setActiveSlug] = useState(firstSlug);
   const groups = groupByYear(projects);
 
   return (
     <main className="relative min-h-svh px-4 pt-24 pb-16 lg:px-8 lg:pt-28 lg:pb-24">
-      <h1 className="sr-only">Work</h1>
+      <h1 className="sr-only">Archive</h1>
 
       <div aria-hidden="true" className="fixed inset-0 overflow-hidden bg-paper">
         {projects.map((project) => (
@@ -21,9 +21,9 @@ export function WorkList({ projects }: { projects: Project[] }) {
             src={project.cover.src}
             alt=""
             fill
-            sizes="50vw"
+            sizes="100vw"
             style={{ objectPosition: project.cover.position }}
-            className={`scale-105 object-cover blur-md brightness-110 saturate-[0.85] transition-opacity duration-1000 ease-out ${
+            className={`object-cover transition-opacity duration-1000 ease-out ${
               activeSlug === project.slug ? "opacity-100" : "opacity-0"
             }`}
           />

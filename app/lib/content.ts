@@ -10,6 +10,7 @@ export type Photo = {
 export type Project = {
   slug: string;
   title: string;
+  updatedAt: string;
   story?: string;
   year?: number;
   category: string;

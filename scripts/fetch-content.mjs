@@ -22,6 +22,7 @@ const query = `{
   "projects": *[_type == "project" && defined(slug.current) && count(photos) > 0] | order(orderRank) {
     title,
     "slug": slug.current,
+    "updatedAt": _updatedAt,
     story,
     year,
     category,
@@ -101,6 +102,7 @@ const projects = content.projects.map((project) => {
   return {
     slug: project.slug,
     title: project.title,
+    updatedAt: project.updatedAt,
     ...(project.story ? { story: project.story } : {}),
     ...(project.year ? { year: project.year } : {}),
     category: project.category,

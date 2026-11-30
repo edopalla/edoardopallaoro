@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { findProject, padCount, projects } from "../lib/content";
+import { JsonLd } from "../components/JsonLd";
+import { findProject, padCount, projects, site } from "../lib/content";
+import { pageMetadata, projectDescription, projectSchema } from "../lib/seo";
 
 export const dynamicParams = false;
 
@@ -14,12 +16,11 @@ export async function generateMetadata(props: PageProps<"/[slug]">): Promise<Met
   const { slug } = await props.params;
   const project = findProject(slug);
   if (!project) return {};
-  const cover = project.cover;
-  return {
-    title: project.title,
-    description: `${project.title}${project.story ? `, ${project.story}` : ""}. ${project.category} by Edoardo Pallaoro, ${project.photos.length} images.`,
-    openGraph: { images: [{ url: cover.src, width: cover.width, height: cover.height }] },
-  };
+  return pageMetadata({
+    path: `/${project.slug}`,
+    title: project.story ? `${project.title}, ${project.story}` : project.title,
+    description: projectDescription(project),
+  });
 }
 
 export default async function ProjectPage(props: PageProps<"/[slug]">) {
@@ -34,6 +35,7 @@ export default async function ProjectPage(props: PageProps<"/[slug]">) {
 
   return (
     <main>
+      <JsonLd data={projectSchema(project)} />
       <header className="flex min-h-[62svh] flex-col items-center justify-center gap-4 px-4 pt-24 pb-12 text-center">
         <h1 className="text-[clamp(1.875rem,4.5vw,3.5rem)] leading-[1.05]">{project.title}</h1>
         <dl className="flex flex-wrap items-baseline justify-center gap-x-5 gap-y-2 text-[13px]">
@@ -61,7 +63,7 @@ export default async function ProjectPage(props: PageProps<"/[slug]">) {
               src={photo.src}
               width={photo.width}
               height={photo.height}
-              alt={`${project.title}, photograph ${index + 1} of ${total}`}
+              alt={`${project.title}, photograph ${index + 1} of ${total} by ${site.name}`}
               sizes="(max-width: 768px) 100vw, 75vw"
               loading={index === 0 ? "eager" : "lazy"}
               fetchPriority={index === 0 ? "high" : "auto"}

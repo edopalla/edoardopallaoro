@@ -87,6 +87,15 @@ body {
   animation: reveal 400ms ease-out both;
 }
 
+.viewer[open],
+.viewer[open]::backdrop {
+  animation: reveal 350ms ease-out both;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 @keyframes progress {
   from {
     transform: scaleY(0);

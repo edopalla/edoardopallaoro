@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "../components/JsonLd";
-import { findProject, padCount, projects, site } from "../lib/content";
+import { ProjectGallery } from "../components/ProjectGallery";
+import { findProject, padCount, projects } from "../lib/content";
 import { scatter } from "../lib/scatter";
 import { pageMetadata, projectDescription, projectSchema } from "../lib/seo";
 
@@ -57,37 +58,7 @@ export default async function ProjectPage(props: PageProps<"/[slug]">) {
         </dl>
       </header>
 
-      <ol className="mx-auto flex max-w-[110rem] flex-col px-4 lg:px-[5vw]">
-        {scatter(project.photos, project.slug).map((placement, index) => {
-          const photo = project.photos[index];
-          return (
-            <li
-              key={photo.src}
-              style={
-                {
-                  "--width": `${placement.width}%`,
-                  "--left": `${placement.left}%`,
-                  "--top": `${placement.top}%`,
-                  "--mobile-width": `${placement.mobileWidth}%`,
-                  "--mobile-left": `${placement.mobileLeft}%`,
-                } as React.CSSProperties
-              }
-              className="mt-[14%] ml-(--mobile-left) w-(--mobile-width) first:mt-0 lg:mt-(--top) lg:ml-(--left) lg:w-(--width)"
-            >
-              <Image
-                src={photo.src}
-                width={photo.width}
-                height={photo.height}
-                alt={`${project.title}, photograph ${index + 1} of ${total} by ${site.name}`}
-                sizes="(max-width: 1024px) 92vw, 45vw"
-                loading={index === 0 ? "eager" : "lazy"}
-                fetchPriority={index === 0 ? "high" : "auto"}
-                className="h-auto w-full"
-              />
-            </li>
-          );
-        })}
-      </ol>
+      <ProjectGallery title={project.title} photos={project.photos} placements={scatter(project.photos, project.slug)} />
 
       <nav aria-label="Next project" className="flex flex-col items-center gap-5 px-4 pt-[18svh] pb-16 text-center lg:pb-24">
         <Link href={`/${next.slug}`} className="group flex flex-col items-center gap-4">
